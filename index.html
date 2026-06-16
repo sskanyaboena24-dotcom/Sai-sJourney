@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #152236;
+    --navy-light: #1e3352;
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --gold-glow: rgba(201,168,76,0.18);
+    --cream: #f5f0e8;
+    --muted: #8a9ab5;
+    --white: #ffffff;
+    --card-bg: rgba(21,34,54,0.85);
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(30,51,82,0.6) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-content { text-align: center; position: relative; z-index: 1; max-width: 800px; }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-tagline {
+    font-size: 1.15rem; color: var(--muted);
+    max-width: 520px; margin: 0 auto 48px;
+    font-weight: 300; letter-spacing: 0.01em;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 14px 36px;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold); color: var(--navy); }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 56px;
+    margin-top: 72px; padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: none; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.4; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 56px; line-height: 1.15;
+  }
+  .section-divider {
+    border: none; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ── JOURNEY (TIMELINE) ── */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline-spine {
+    position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold) 8%, var(--gold) 92%, transparent);
+    box-shadow: 0 0 16px var(--gold-glow);
+  }
+  .timeline-item {
+    display: flex; gap: 40px;
+    margin-bottom: 52px;
+    position: relative;
+  }
+  .timeline-dot {
+    flex: none;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px var(--gold-glow);
+    z-index: 1;
+  }
+  .timeline-body {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 24px 28px;
+    transition: border-color 0.2s;
+  }
+  .timeline-body:hover { border-color: rgba(201,168,76,0.5); }
+  .timeline-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--gold);
+    letter-spacing: 0.15em; margin-bottom: 6px;
+  }
+  .timeline-heading {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── WORK ── */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .work-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.45);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+  .work-icon { font-size: 2rem; margin-bottom: 16px; }
+  .work-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .work-title {
+    font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 8px;
+  }
+  .work-desc { font-size: 0.88rem; color: var(--muted); }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 0.72rem; padding: 3px 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+
+  /* ── ACCOMPLISHMENTS ── */
+  .accomplishments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .acc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .acc-card:hover { border-color: rgba(201,168,76,0.45); }
+  .acc-icon { font-size: 1.8rem; flex: none; margin-top: 2px; }
+  .acc-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .acc-desc { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── BADGES ── */
+  .badges-wrap {
+    display: flex; flex-wrap: wrap; gap: 20px;
+  }
+  .badge {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; padding: 24px 20px; width: 130px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .badge:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px var(--gold-glow);
+    border-color: rgba(201,168,76,0.5);
+  }
+  .badge-icon { font-size: 2.2rem; }
+  .badge-name { font-size: 0.78rem; color: var(--cream); font-weight: 500; }
+  .badge-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: var(--gold); letter-spacing: 0.1em;
+  }
+
+  /* ── ACTIVITIES ── */
+  .activities-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .activity-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 16px;
+    transition: border-color 0.2s;
+  }
+  .activity-item:hover { border-color: rgba(201,168,76,0.4); }
+  .activity-icon { font-size: 1.6rem; }
+  .activity-name { font-size: 0.95rem; font-weight: 500; color: var(--white); }
+  .activity-note { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── AWARDS ── */
+  .awards-list { display: flex; flex-direction: column; gap: 20px; }
+  .award-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    display: flex; align-items: center; gap: 24px;
+    transition: border-color 0.2s;
+  }
+  .award-item:hover { border-color: rgba(201,168,76,0.45); }
+  .award-trophy {
+    width: 56px; height: 56px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+  }
+  .award-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 4px;
+  }
+  .award-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .award-org { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .tip-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .tip-card:hover { border-color: rgba(201,168,76,0.45); }
+  .tip-card::before {
+    content: '"';
+    position: absolute; top: -10px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; color: var(--gold); opacity: 0.06;
+    line-height: 1; pointer-events: none;
+  }
+  .tip-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .tip-text { font-size: 0.93rem; color: var(--cream); font-style: italic; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 48px 5%;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ADD BUTTONS ── */
+  .add-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px dashed rgba(201,168,76,0.35);
+    color: var(--muted);
+    font-size: 0.8rem; font-family: 'Inter', sans-serif;
+    cursor: pointer; letter-spacing: 0.06em;
+    transition: border-color 0.2s, color 0.2s;
+    margin-top: 24px;
+  }
+  .add-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 40px;
+    width: 90%; max-width: 520px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white); margin-bottom: 24px;
+  }
+  .modal label {
+    display: block;
+    font-size: 0.78rem; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; margin-top: 16px;
+  }
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    padding: 10px 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal textarea:focus, .modal select:focus {
+    border-color: var(--gold);
+  }
+  .modal textarea { min-height: 90px; resize: vertical; }
+  .modal select option { background: var(--navy-mid); }
+  .modal-actions { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+  .btn-primary {
+    padding: 10px 28px;
+    background: var(--gold); color: var(--navy);
+    border: none; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-cancel {
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--muted); color: var(--cream); }
+
+  @media (max-width: 640px) {
+    .hero-stats { gap: 28px; }
+    .timeline-spine { left: 20px; }
+    .timeline-dot { width: 42px; height: 42px; font-size: 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">My Space</div>
+  <ul class="nav-links">
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#accomplishments">Wins</a></li>
+    <li><a href="#badges">Badges</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Personal Space</div>
+    <h1 class="hero-name">My <span>Story</span>,<br>My Journey</h1>
+    <p class="hero-tagline">A living record of where I've been, what I've built, and what I've learned along the way.</p>
+    <a href="#journey" class="hero-cta">Explore My Journey</a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" id="stat-accomplishments">0</div>
+        <div class="stat-label">Accomplishments</div>
+      </div>
+      <div>
+        <div class="stat-num" id="stat-awards">0</div>
+        <div class="stat-label">Awards</div>
+      </div>
+      <div>
+        <div class="stat-num" id="stat-badges">0</div>
+        <div class="stat-label">Badges</div>
+      </div>
+      <div>
+        <div class="stat-num" id="stat-tips">0</div>
+        <div class="stat-label">Tips Shared</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-label">Timeline</div>
+  <h2 class="section-title">My Journey</h2>
+  <div class="timeline">
+    <div class="timeline-spine"></div>
+    <div id="timeline-items"></div>
+  </div>
+  <button class="add-btn" onclick="openModal('journey')">＋ Add milestone</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work</h2>
+  <div class="work-grid" id="work-items"></div>
+  <button class="add-btn" onclick="openModal('work')">＋ Add work experience</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- ACCOMPLISHMENTS -->
+<section id="accomplishments">
+  <div class="section-label">Proud moments</div>
+  <h2 class="section-title">Accomplishments</h2>
+  <div class="accomplishments-grid" id="acc-items"></div>
+  <button class="add-btn" onclick="openModal('accomplishment')">＋ Add accomplishment</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- BADGES -->
+<section id="badges">
+  <div class="section-label">Earned</div>
+  <h2 class="section-title">Badges</h2>
+  <div class="badges-wrap" id="badge-items"></div>
+  <button class="add-btn" onclick="openModal('badge')">＋ Add badge</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-label">What I do</div>
+  <h2 class="section-title">Activities</h2>
+  <div class="activities-list" id="activity-items"></div>
+  <button class="add-btn" onclick="openModal('activity')">＋ Add activity</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-title">Awards</h2>
+  <div class="awards-list" id="award-items"></div>
+  <button class="add-btn" onclick="openModal('award')">＋ Add award</button>
+</section>
+
+<hr class="section-divider">
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-label">Wisdom</div>
+  <h2 class="section-title">Tips & Insights</h2>
+  <div class="tips-grid" id="tip-items"></div>
+  <button class="add-btn" onclick="openModal('tip')">＋ Add tip</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Built for me, by me &nbsp;·&nbsp; <span>My Personal Space</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-title">Add Entry</h3>
+    <div id="modal-form"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA STORE ──
+const STORAGE_KEY = 'myspace_v1';
+let data = {
+  journey: [],
+  work: [],
+  accomplishments: [],
+  badges: [],
+  activities: [],
+  awards: [],
+  tips: []
+};
+
+function load() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) data = JSON.parse(saved);
+  } catch(e) {}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+// ── RENDER ──
+function renderAll() {
+  renderJourney();
+  renderWork();
+  renderAccomplishments();
+  renderBadges();
+  renderActivities();
+  renderAwards();
+  renderTips();
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('stat-accomplishments').textContent = data.accomplishments.length;
+  document.getElementById('stat-awards').textContent = data.awards.length;
+  document.getElementById('stat-badges').textContent = data.badges.length;
+  document.getElementById('stat-tips').textContent = data.tips.length;
+}
+
+function renderJourney() {
+  const el = document.getElementById('timeline-items');
+  if (!data.journey.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;padding-left:80px;">No milestones yet. Add your first one!</p>';
+    return;
+  }
+  el.innerHTML = data.journey.map((item, i) => `
+    <div class="timeline-item">
+      <div class="timeline-dot">${item.emoji || '⭐'}</div>
+      <div class="timeline-body">
+        <div class="timeline-year">${item.year}</div>
+        <div class="timeline-heading">${item.title}</div>
+        <div class="timeline-desc">${item.desc}</div>
+        <button onclick="deleteEntry('journey',${i})" style="margin-top:10px;background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderWork() {
+  const el = document.getElementById('work-items');
+  if (!data.work.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No work entries yet.</p>';
+    return;
+  }
+  el.innerHTML = data.work.map((item, i) => `
+    <div class="work-card">
+      <div class="work-icon">${item.emoji || '💼'}</div>
+      <div class="work-role">${item.role}</div>
+      <div class="work-title">${item.company}</div>
+      <div class="work-desc">${item.desc}</div>
+      <div class="work-tags">${(item.tags||'').split(',').filter(Boolean).map(t => `<span class="tag">${t.trim()}</span>`).join('')}</div>
+      <button onclick="deleteEntry('work',${i})" style="margin-top:14px;background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+    </div>
+  `).join('');
+}
+
+function renderAccomplishments() {
+  const el = document.getElementById('acc-items');
+  if (!data.accomplishments.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No accomplishments yet. Own your wins!</p>';
+    return;
+  }
+  el.innerHTML = data.accomplishments.map((item, i) => `
+    <div class="acc-card">
+      <div class="acc-icon">${item.emoji || '🏆'}</div>
+      <div>
+        <div class="acc-title">${item.title}</div>
+        <div class="acc-desc">${item.desc}</div>
+        <button onclick="deleteEntry('accomplishments',${i})" style="margin-top:8px;background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBadges() {
+  const el = document.getElementById('badge-items');
+  if (!data.badges.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No badges yet.</p>';
+    return;
+  }
+  el.innerHTML = data.badges.map((item, i) => `
+    <div class="badge">
+      <div class="badge-icon">${item.emoji || '🎖️'}</div>
+      <div class="badge-name">${item.name}</div>
+      <div class="badge-level">${item.level}</div>
+      <button onclick="deleteEntry('badges',${i})" style="background:none;border:none;color:var(--muted);font-size:.7rem;cursor:pointer;">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderActivities() {
+  const el = document.getElementById('activity-items');
+  if (!data.activities.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No activities yet.</p>';
+    return;
+  }
+  el.innerHTML = data.activities.map((item, i) => `
+    <div class="activity-item">
+      <div class="activity-icon">${item.emoji || '⚡'}</div>
+      <div>
+        <div class="activity-name">${item.name}</div>
+        <div class="activity-note">${item.note}</div>
+        <button onclick="deleteEntry('activities',${i})" style="margin-top:6px;background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAwards() {
+  const el = document.getElementById('award-items');
+  if (!data.awards.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No awards yet.</p>';
+    return;
+  }
+  el.innerHTML = data.awards.map((item, i) => `
+    <div class="award-item">
+      <div class="award-trophy">${item.emoji || '🏅'}</div>
+      <div>
+        <div class="award-year">${item.year}</div>
+        <div class="award-title">${item.title}</div>
+        <div class="award-org">${item.org}</div>
+        <button onclick="deleteEntry('awards',${i})" style="margin-top:8px;background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTips() {
+  const el = document.getElementById('tip-items');
+  if (!data.tips.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.9rem;">No tips yet. Share your wisdom!</p>';
+    return;
+  }
+  el.innerHTML = data.tips.map((item, i) => `
+    <div class="tip-card">
+      <div class="tip-category">${item.category}</div>
+      <div class="tip-text">${item.text}</div>
+      <button onclick="deleteEntry('tips',${i})" style="margin-top:14px;background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">✕ Remove</button>
+    </div>
+  `).join('');
+}
+
+function deleteEntry(section, index) {
+  data[section].splice(index, 1);
+  save(); renderAll();
+}
+
+// ── MODAL ──
+let currentModal = null;
+const forms = {
+  journey: `
+    <label>Year</label><input id="f-year" type="text" placeholder="2024">
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="⭐" maxlength="4">
+    <label>Title</label><input id="f-title" type="text" placeholder="Started my first job">
+    <label>Description</label><textarea id="f-desc" placeholder="What happened and why it mattered..."></textarea>
+  `,
+  work: `
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="💼" maxlength="4">
+    <label>Role / Position</label><input id="f-role" type="text" placeholder="Senior Developer">
+    <label>Company / Project</label><input id="f-company" type="text" placeholder="Acme Corp">
+    <label>Description</label><textarea id="f-desc" placeholder="What you did and built..."></textarea>
+    <label>Tags (comma-separated)</label><input id="f-tags" type="text" placeholder="JavaScript, Leadership, Growth">
+  `,
+  accomplishment: `
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="🏆" maxlength="4">
+    <label>Title</label><input id="f-title" type="text" placeholder="Shipped my first product">
+    <label>Description</label><textarea id="f-desc" placeholder="Tell the story..."></textarea>
+  `,
+  badge: `
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="🎖️" maxlength="4">
+    <label>Badge Name</label><input id="f-name" type="text" placeholder="AWS Certified">
+    <label>Level / Subtitle</label><input id="f-level" type="text" placeholder="Expert">
+  `,
+  activity: `
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="⚡" maxlength="4">
+    <label>Activity Name</label><input id="f-name" type="text" placeholder="Rock Climbing">
+    <label>Note</label><input id="f-note" type="text" placeholder="Weekly hobby since 2020">
+  `,
+  award: `
+    <label>Emoji</label><input id="f-emoji" type="text" placeholder="🏅" maxlength="4">
+    <label>Year</label><input id="f-year" type="text" placeholder="2024">
+    <label>Award Title</label><input id="f-title" type="text" placeholder="Employee of the Year">
+    <label>Organization</label><input id="f-org" type="text" placeholder="Acme Corp">
+  `,
+  tip: `
+    <label>Category</label><input id="f-category" type="text" placeholder="Productivity, Life, Career...">
+    <label>Tip / Insight</label><textarea id="f-text" placeholder="Share what you've learned..."></textarea>
+  `
+};
+
+const modalTitles = {
+  journey: '✦ Add Journey Milestone',
+  work: '✦ Add Work Experience',
+  accomplishment: '✦ Add Accomplishment',
+  badge: '✦ Add Badge',
+  activity: '✦ Add Activity',
+  award: '✦ Add Award',
+  tip: '✦ Add Tip'
+};
+
+function openModal(type) {
+  currentModal = type;
+  document.getElementById('modal-title').textContent = modalTitles[type];
+  document.getElementById('modal-form').innerHTML = forms[type];
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  currentModal = null;
+}
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function saveEntry() {
+  if (!currentModal) return;
+  switch(currentModal) {
+    case 'journey':
+      if (!val('f-title')) return alert('Please enter a title.');
+      data.journey.push({ year: val('f-year'), emoji: val('f-emoji'), title: val('f-title'), desc: val('f-desc') });
+      break;
+    case 'work':
+      if (!val('f-company')) return alert('Please enter a company/project name.');
+      data.work.push({ emoji: val('f-emoji'), role: val('f-role'), company: val('f-company'), desc: val('f-desc'), tags: val('f-tags') });
+      break;
+    case 'accomplishment':
+      if (!val('f-title')) return alert('Please enter a title.');
+      data.accomplishments.push({ emoji: val('f-emoji'), title: val('f-title'), desc: val('f-desc') });
+      break;
+    case 'badge':
+      if (!val('f-name')) return alert('Please enter a badge name.');
+      data.badges.push({ emoji: val('f-emoji'), name: val('f-name'), level: val('f-level') });
+      break;
+    case 'activity':
+      if (!val('f-name')) return alert('Please enter an activity name.');
+      data.activities.push({ emoji: val('f-emoji'), name: val('f-name'), note: val('f-note') });
+      break;
+    case 'award':
+      if (!val('f-title')) return alert('Please enter an award title.');
+      data.awards.push({ emoji: val('f-emoji'), year: val('f-year'), title: val('f-title'), org: val('f-org') });
+      break;
+    case 'tip':
+      if (!val('f-text')) return alert('Please enter a tip.');
+      data.tips.push({ category: val('f-category'), text: val('f-text') });
+      break;
+  }
+  save(); renderAll(); closeModal();
+}
+
+// ── INIT ──
+load();
+renderAll();
+</script>
+</body>
+</html>
